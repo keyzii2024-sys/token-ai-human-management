@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>可视化图表 - Token 经济学与人机管理学</title>
+  <link rel="stylesheet" href="assets/site.css?v=0.2.6">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-link" href="index.html">Token 经济学与人机管理学</a>
+    <nav class="topnav"><a href="index.html">首页</a><a href="articles/index.html">文章</a><a href="visuals.html">图表</a><a href="cases.html">案例</a><a href="templates.html">模板</a><a href="changelog.html">版本</a></nav>
+  </header>
+  <main class="page">
+    <p class="eyebrow">Visual System v0.1</p>
+    <h1>五张核心可视化图表</h1>
+    <p class="lead">这组图把五篇核心文章里的概念压缩成可讲解、可复用、可继续产品化的结构：生产流、断裂路径、闭环、角色矩阵和成熟度结果卡。</p>
+
+    <section class="visual-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">01</p>
+          <h2>Token 生产流图</h2>
+        </div>
+        <p>解释 Token 如何从“模型调用成本”变成“组织产出”，重点不是消耗，而是目标、上下文、审查和复盘。</p>
+      </div>
+      <div class="visual-card production-flow" aria-label="Token 生产流图">
+        <div class="flow-step"><b>目标</b><span>业务问题 / 成功标准 / 不做事项</span></div>
+        <div class="flow-join" aria-hidden="true">+</div>
+        <div class="flow-step"><b>上下文</b><span>资料 / 决策 / 约束 / 用户反馈</span></div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step active"><b>Token</b><span>模型推理 / 生成 / 工具调用</span></div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step"><b>产出</b><span>代码 / 方案 / 内容 / 分析</span></div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step review"><b>人类审查</b><span>事实 / 质量 / 风险 / 取舍</span></div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-step learn"><b>组织学习</b><span>模板 / 规则 / 知识库 / 复盘</span></div>
+      </div>
+    </section>
+
+    <section class="visual-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">02</p>
+          <h2>上下文断裂路径图</h2>
+        </div>
+        <p>把“AI 不稳定”拆成可诊断的管理路径：目标、资料、决策、权限、审查和复盘在哪一步断了。</p>
+      </div>
+      <div class="visual-card fracture-map" aria-label="上下文断裂路径图">
+        <div class="fracture-row">
+          <span>目标变更</span>
+          <b>AI 仍按旧目标输出</b>
+          <em>更新项目记忆卡</em>
+        </div>
+        <div class="fracture-row">
+          <span>资料过期</span>
+          <b>引用旧价格、旧政策、旧接口</b>
+          <em>标注来源和有效期</em>
+        </div>
+        <div class="fracture-row">
+          <span>决策丢失</span>
+          <b>反复建议已否定方案</b>
+          <em>维护决策日志</em>
+        </div>
+        <div class="fracture-row">
+          <span>权限模糊</span>
+          <b>敏感信息进入错误工具</b>
+          <em>按数据等级分流</em>
+        </div>
+        <div class="fracture-row">
+          <span>审查缺位</span>
+          <b>流畅错误进入交付</b>
+          <em>先写验收标准</em>
+        </div>
+        <div class="fracture-row">
+          <span>复盘缺失</span>
+          <b>同类错误下次继续发生</b>
+          <em>沉淀失败模式</em>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">03</p>
+          <h2>AI 生产系统闭环图</h2>
+        </div>
+        <p>把员工随手用 AI，升级成可管理、可审查、可复用的生产闭环。</p>
+      </div>
+      <div class="visual-card loop-diagram" aria-label="AI 生产系统闭环图">
+        <div class="loop-center">
+          <strong>AI 生产系统</strong>
+          <span>从消耗 Token 到沉淀组织资产</span>
+        </div>
+        <div class="loop-node n1">目标定义</div>
+        <div class="loop-node n2">上下文准备</div>
+        <div class="loop-node n3">任务分派</div>
+        <div class="loop-node n4">AI 执行</div>
+        <div class="loop-node n5">人类审查</div>
+        <div class="loop-node n6">成本记录</div>
+        <div class="loop-node n7">复盘沉淀</div>
+        <div class="loop-node n8">模板复用</div>
+      </div>
+    </section>
+
+    <section class="visual-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">04</p>
+          <h2>人机团队角色矩阵</h2>
+        </div>
+        <p>说明人类、AI、外部专家和用户反馈分别承担什么责任，避免把执行能力误认为责任能力。</p>
+      </div>
+      <div class="visual-card role-matrix" aria-label="人机团队角色矩阵">
+        <div class="role-cell human">
+          <h3>人类负责人</h3>
+          <p>目标、判断、客户承诺、最终责任</p>
+          <strong>保留目标权 / 审查权 / 裁决权</strong>
+        </div>
+        <div class="role-cell ai">
+          <h3>AI 执行单元</h3>
+          <p>研究、生成、代码、改写、初步分析</p>
+          <strong>扩大执行能力，不承担后果</strong>
+        </div>
+        <div class="role-cell expert">
+          <h3>外部专家</h3>
+          <p>法律、财务、安全、行业专业验证</p>
+          <strong>处理高风险专业边界</strong>
+        </div>
+        <div class="role-cell user">
+          <h3>用户反馈</h3>
+          <p>真实需求、付费信号、使用阻力、复购意愿</p>
+          <strong>校正内部假设</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">05</p>
+          <h2>AI 成熟度自测结果卡</h2>
+        </div>
+        <p>给公开站和后续工具包预留的轻量评估模块：用户可以判断自己处在个人提效、项目工作流还是公司级系统。</p>
+      </div>
+      <div class="visual-card maturity-card" aria-label="AI 成熟度自测结果卡">
+        <div class="maturity-summary">
+          <span>当前样例等级</span>
+          <strong>L3 项目级工作流</strong>
+          <p>已有明确场景和审查节点，但权限、成本、复盘和跨团队复用还没有系统化。</p>
+        </div>
+        <div class="maturity-bars">
+          <div class="score-row"><span>目标清晰度</span><b style="width: 82%;"></b><em>82</em></div>
+          <div class="score-row"><span>上下文管理</span><b style="width: 68%;"></b><em>68</em></div>
+          <div class="score-row"><span>任务分派</span><b style="width: 74%;"></b><em>74</em></div>
+          <div class="score-row"><span>质量审查</span><b style="width: 61%;"></b><em>61</em></div>
+          <div class="score-row"><span>成本控制</span><b style="width: 42%;"></b><em>42</em></div>
+          <div class="score-row"><span>组织复用</span><b style="width: 53%;"></b><em>53</em></div>
+        </div>
+        <div class="next-actions">
+          <h3>下一步动作</h3>
+          <ol>
+            <li>建立任务级 Token 和审查时间记录。</li>
+            <li>把项目记忆卡、决策日志和失败模式放进共享知识库。</li>
+            <li>选择一个高频低风险流程，跑完目标、执行、审查、复盘闭环。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>可视化 v0.1 · 下一步把成熟度自测做成可交互表单。</footer>
+</body>
+</html>

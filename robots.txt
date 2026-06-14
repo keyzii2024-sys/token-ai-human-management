@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keyzii2024-sys.github.io/token-ai-human-management/sitemap.xml
