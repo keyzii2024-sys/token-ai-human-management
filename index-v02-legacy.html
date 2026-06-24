@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="柯燕子持续更新的网页活书，研究 Token 经济学、人机管理学、AI 生产系统、上下文管理和人机团队。">
+  <meta name="author" content="柯燕子">
+  <link rel="canonical" href="https://keyzii2024-sys.github.io/token-ai-human-management/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Token 经济学与人机管理学">
+  <meta property="og:title" content="Token 经济学与人机管理学 - 柯燕子">
+  <meta property="og:description" content="柯燕子持续更新的网页活书，研究 Token 经济学、人机管理学、AI 生产系统、上下文管理和人机团队。">
+  <meta property="og:url" content="https://keyzii2024-sys.github.io/token-ai-human-management/">
+  <title>Token 经济学与人机管理学 - 柯燕子</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f2;
+      --surface: #ffffff;
+      --surface-2: #eef3f4;
+      --ink: #17191c;
+      --muted: #646a73;
+      --line: #d9ddd8;
+      --teal: #087f8c;
+      --blue: #2f5f98;
+      --red: #b94735;
+      --amber: #b7791f;
+      --green: #3d7a52;
+      --shadow: 0 12px 28px rgba(22, 27, 29, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px 18px;
+      background: #20262b;
+      color: #f9faf8;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: auto;
+    }
+
+    .brand {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: #eef3f4;
+      color: #20262b;
+      font-weight: 800;
+      border-radius: 8px;
+    }
+
+    .brand strong {
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 13px;
+    }
+
+    nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    nav a {
+      padding: 10px 12px;
+      color: rgba(255, 255, 255, 0.76);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      outline: none;
+    }
+
+    .version {
+      margin-top: 28px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    section {
+      padding: 34px clamp(20px, 4vw, 54px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro {
+      min-height: 92vh;
+      display: grid;
+      align-content: start;
+      gap: 22px;
+      background:
+        linear-gradient(90deg, rgba(8, 127, 140, 0.09), transparent 45%),
+        linear-gradient(180deg, #ffffff, var(--paper));
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      letter-spacing: 0;
+      line-height: 1.12;
+    }
+
+    h1 {
+      max-width: 980px;
+      font-size: clamp(34px, 5.2vw, 66px);
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3vw, 40px);
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .lead {
+      max-width: 860px;
+      color: #3f454d;
+      font-size: clamp(17px, 2vw, 22px);
+    }
+
+    .thesis {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .statement,
+    .note {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .statement b {
+      color: var(--red);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .section-head p {
+      max-width: 620px;
+      color: var(--muted);
+    }
+
+    .grid-4,
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      min-height: 170px;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .card .num {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--teal);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .card:nth-child(2) .num {
+      background: var(--blue);
+    }
+
+    .card:nth-child(3) .num {
+      background: var(--amber);
+    }
+
+    .card:nth-child(4) .num {
+      background: var(--red);
+    }
+
+    .card p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .diagram {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .flow {
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 42px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .node {
+      min-height: 58px;
+      display: grid;
+      align-content: center;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+
+    .node small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .arrow {
+      height: 2px;
+      position: relative;
+      background: #9da6a8;
+    }
+
+    .arrow::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      top: -4px;
+      border-left: 8px solid #9da6a8;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .quad {
+      min-height: 142px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .quad strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .quad p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .quad:nth-child(1) {
+      border-top: 5px solid var(--red);
+    }
+
+    .quad:nth-child(2) {
+      border-top: 5px solid var(--amber);
+    }
+
+    .quad:nth-child(3) {
+      border-top: 5px solid var(--blue);
+    }
+
+    .quad:nth-child(4) {
+      border-top: 5px solid var(--green);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th,
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      color: #fff;
+      background: #20262b;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .calculator {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .controls,
+    .result-panel {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .control {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #30363d;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    label output {
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .result {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+
+    .result span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .result strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 22px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar {
+      height: 14px;
+      display: flex;
+      margin-top: 14px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--line);
+    }
+
+    .bar span:first-child {
+      background: var(--teal);
+    }
+
+    .bar span:last-child {
+      background: var(--red);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 120px 1fr 120px;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .phase time {
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .phase p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .status {
+      justify-self: end;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: #edf7f4;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .decision-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .decision {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .decision b {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #20262b;
+      color: #fff;
+    }
+
+    .decision p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .public-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.78fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .author-box,
+    .update-box,
+    .reader-path,
+    .subscribe-box {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .author-box p,
+    .update-box p,
+    .reader-path p,
+    .subscribe-box p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag-list span {
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: #30363d;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .path-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .path-list a {
+      min-height: 150px;
+      display: grid;
+      align-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .path-list a:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .path-list strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .path-list span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .contact-row a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 9px 13px;
+      border: 1px solid #20262b;
+      border-radius: 8px;
+      background: #20262b;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .contact-row a.secondary {
+      border-color: var(--line);
+      background: #fff;
+      color: #20262b;
+    }
+
+    footer {
+      padding: 26px clamp(20px, 4vw, 54px);
+      color: var(--muted);
+      background: #fff;
+    }
+
+    @media (max-width: 980px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+        height: auto;
+        padding: 16px;
+      }
+
+      nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .brand {
+        grid-template-columns: 40px 1fr;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .brand span {
+        grid-column: 1 / -1;
+      }
+
+      .version {
+        margin-top: 14px;
+      }
+
+      .thesis,
+      .diagram,
+      .calculator,
+      .public-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      section {
+        padding: 28px 16px;
+      }
+
+      nav {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .metrics,
+      .path-list,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: grid;
+        align-items: start;
+      }
+
+      .flow-row {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow {
+        width: 2px;
+        height: 24px;
+        margin-left: 16px;
+      }
+
+      .arrow::after {
+        right: auto;
+        left: -4px;
+        top: 20px;
+        border-top: 8px solid #9da6a8;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-bottom: 0;
+      }
+
+      .matrix {
+        grid-template-columns: 1fr;
+      }
+
+      .phase {
+        grid-template-columns: 1fr;
+      }
+
+      .status {
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="mark">T</div>
+        <strong>Token 经济学<br>与人机管理学</strong>
+        <span>柯燕子持续维护的网页活书</span>
+      </div>
+      <nav aria-label="章节导航">
+        <a href="#positioning">定位</a>
+        <a href="#blueprint">书名目录</a>
+        <a href="#articles">核心文章</a>
+        <a href="#volumes">四卷结构</a>
+        <a href="#model">核心模型</a>
+        <a href="visuals.html">可视化图表</a>
+        <a href="#calculator">成本估算</a>
+        <a href="#database">调研数据库</a>
+        <a href="#roadmap">路线图</a>
+        <a href="#public">公开发布</a>
+        <a href="articles/index.html">文章页</a>
+        <a href="cases.html">案例库</a>
+        <a href="templates.html">模板中心</a>
+        <a href="changelog.html">版本记录</a>
+      </nav>
+      <div class="version">
+        这是一本文档化、网页化、持续更新的活书。当前版本已完成五篇核心文章、首批可视化图表和基础工具页。
+      </div>
+    </aside>
+
+    <main>
+      <section class="intro" id="positioning">
+        <p class="eyebrow">A living book for AI-native organizations</p>
+        <h1>Token 是 AI 时代的智能燃料。</h1>
+        <p class="lead">这本书写给企业管理者、产品经理、创业者和重度 AI 使用者：研究一个组织如何把人的判断、AI 的 Token、项目上下文和反馈管理，转化为稳定、可审计、可复用的生产力。</p>
+        <div class="thesis">
+          <div class="statement">
+            <h3>核心判断</h3>
+            <p>未来公司的核心竞争力，不是“用了多少 AI 工具”，而是能否把 <b>Token 消耗</b> 转化为高质量决策、代码、方案、运营动作和组织学习。</p>
+          </div>
+          <div class="note">
+            <h3>反对的幻觉</h3>
+            <p>AI 无限自动化、人人都能创业、接入一个工具就完成企业转型。真正困难的是目标设定、上下文维护、反馈闭环和多 AI 协作。</p>
+          </div>
+        </div>
+        <div class="metrics" aria-label="书籍关键指标">
+          <div class="metric"><span>当前阶段</span><strong>公开预览</strong></div>
+          <div class="metric"><span>核心文章</span><strong>5 篇 v0.2</strong></div>
+          <div class="metric"><span>目标形态</span><strong>网页 + 电子书</strong></div>
+          <div class="metric"><span>更新方式</span><strong>持续迭代</strong></div>
+        </div>
+      </section>
+
+      <section id="public">
+        <div class="section-head">
+          <h2>作者与更新机制</h2>
+          <p>这本书先以网页活书方式公开迭代：观点、案例、图表和工具会持续补强，电子书版本后置整理。</p>
+        </div>
+        <div class="public-panel">
+          <article class="author-box">
+            <h3>作者背景</h3>
+            <p><strong>柯燕子</strong>，材料学硕士，曾在化妆品行业从事 5 年研发工作，最近半年跨界进入 AI 营销与 GEO 领域，目前参与一家创业公司的建设。</p>
+            <p>这个背景让本书不只从程序员或大厂视角理解 AI，而是关注非 AI 原生背景的人，如何用 AI 重组学习、内容生产、业务判断、客户方案和创业协作。</p>
+            <div class="tag-list" aria-label="作者关键词">
+              <span>材料学硕士</span>
+              <span>化妆品研发</span>
+              <span>AI 营销</span>
+              <span>GEO</span>
+              <span>创业实践</span>
+              <span>作者：柯燕子</span>
+            </div>
+          </article>
+          <article class="update-box">
+            <h3>如何更新</h3>
+            <p>每一轮更新优先补三类内容：真实案例、可复用图表、可操作模板。观点会先在网页中小步发布，再合并为电子书书稿。</p>
+            <p>当前版本适合先阅读五篇核心文章和五张图表。后续版本会继续补访谈、案例库、成熟度自测工具和企业 AI 改造清单。</p>
+            <div class="tag-list" aria-label="更新状态">
+              <span>v0.2.6</span>
+              <span>五篇发布版</span>
+              <span>图表 v0.1</span>
+              <span>案例继续补</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="path-list" aria-label="读者路径">
+          <a href="articles/index.html">
+            <strong>从文章开始</strong>
+            <span>适合第一次进入：按 Token、创业边界、上下文、生产系统、人机团队顺序阅读。</span>
+          </a>
+          <a href="visuals.html">
+            <strong>从图表开始</strong>
+            <span>适合快速理解方法论：先看五张图，再回到文章补细节。</span>
+          </a>
+          <a href="templates.html">
+            <strong>从模板开始</strong>
+            <span>适合想落地的人：直接看上下文、生产系统和人机团队管理模板。</span>
+          </a>
+        </div>
+
+        <div class="subscribe-box" style="margin-top: 18px;">
+          <h3>订阅、联系与域名</h3>
+          <p>当前先保留轻量入口：读者可以反馈案例、提出问题、邀请访谈或关注后续版本。先发布到 GitHub Pages，公开链接为 keyzii2024-sys.github.io/token-ai-human-management；后续可再把 yanni1006.xyz 绑定过来。</p>
+          <div class="tag-list" aria-label="发布信息">
+            <span>作者：柯燕子</span>
+            <span>邮箱：keyzii@163.com</span>
+            <span>公开链接：GitHub Pages</span>
+            <span>电子书：网页完成后整理</span>
+          </div>
+          <div class="contact-row">
+            <a href="mailto:keyzii@163.com">keyzii@163.com</a>
+            <a class="secondary" href="cases.html">提交案例线索</a>
+            <a class="secondary" href="changelog.html">查看版本记录</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="blueprint">
+        <div class="section-head">
+          <h2>书名与目录 v0.1</h2>
+          <p>先把书的“骨架”固定下来：一个正式书名，一个传播性副品牌，四卷二十章。后续所有调研和案例都挂回这个结构。</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="num">A</span>
+            <h3>当前建议书名</h3>
+            <p><strong>《Token 经济学与人机管理学》</strong><br>副标题：AI 时代的组织操作手册。传播栏目可用“智能燃料”。</p>
+          </article>
+          <article class="card">
+            <span class="num">B</span>
+            <h3>十个候选方向</h3>
+            <p>智能燃料、Token 不是免费的、人机团队、AI 公司操作系统、上下文管理学、Token 时代等。</p>
+          </article>
+        </div>
+        <div class="table-wrap" style="margin-top: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>卷</th>
+                <th>章节</th>
+                <th>核心问题</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>第一卷 Token 经济学</td>
+                <td>1-5 章</td>
+                <td>Token 是什么，AI 劳动为什么不免费，企业如何计算智能燃料成本。</td>
+              </tr>
+              <tr>
+                <td>第二卷 人机管理学</td>
+                <td>6-10 章</td>
+                <td>人和 AI 如何组成团队，上下文、反馈和多 AI 协同如何被管理。</td>
+              </tr>
+              <tr>
+                <td>第三卷 工具、场景与案例</td>
+                <td>11-15 章</td>
+                <td>Codex、Claude Code、Cursor、ChatGPT、豆包等工具如何进入真实生产。</td>
+              </tr>
+              <tr>
+                <td>第四卷 AI 公司操作系统</td>
+                <td>16-20 章</td>
+                <td>把成本表、上下文表、任务分派表和成熟度模型变成企业可执行方法。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="articles">
+        <div class="section-head">
+          <h2>核心文章进度</h2>
+          <p>五篇骨架文章已完成发布版 v0.2，接下来用可视化图表、案例库、痛点库和网页工具持续补强。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="num">1</span>
+            <h3>Token 是 AI 时代的智能燃料</h3>
+            <p>已完成发布版 v0.2。核心论点：Token 不是普通技术成本，而是需要被预算、调度、审查和优化的智能燃料。</p>
+            <p><a href="articles/token-is-intelligent-fuel.html">打开阅读页</a></p>
+          </article>
+          <article class="card">
+            <span class="num">2</span>
+            <h3>AI 不会让创业无限简单</h3>
+            <p>已完成发布版 v0.2。重点拆解原型速度、分发、现金流、信任、交付和组织能力之间的差距。</p>
+            <p><a href="articles/ai-does-not-make-startups-easy.html">打开阅读页</a></p>
+          </article>
+          <article class="card">
+            <span class="num">3</span>
+            <h3>上下文断裂</h3>
+            <p>已完成发布版 v0.2。把上下文定义为组织资产，而不是聊天窗口里的临时材料。</p>
+            <p><a href="articles/context-breakdown.html">打开阅读页</a></p>
+          </article>
+          <article class="card">
+            <span class="num">4</span>
+            <h3>从工具到生产系统</h3>
+            <p>已完成发布版 v0.2。解释企业为什么不能停留在员工自发使用 AI，而要重构工作流。</p>
+            <p><a href="articles/from-tools-to-production-system.html">打开阅读页</a></p>
+          </article>
+          <article class="card">
+            <span class="num">5</span>
+            <h3>人机团队</h3>
+            <p>已完成发布版 v0.2。定义未来公司里人与 AI 共同组成的基本生产单元。</p>
+            <p><a href="articles/human-ai-team.html">打开阅读页</a></p>
+          </article>
+          <article class="card">
+            <span class="num">图</span>
+            <h3>方法论工具</h3>
+            <p>已形成 Token 生产流、断裂路径、生产闭环、角色矩阵和成熟度结果卡。</p>
+            <p><a href="visuals.html">打开可视化页</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="volumes">
+        <div class="section-head">
+          <h2>四卷结构</h2>
+          <p>先建立世界观，再进入组织管理、真实案例和公司级 AI 操作系统。每一卷都沉淀成模型、表格或流程。</p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>Token 经济学</h3>
+            <p>Token 与电力、工时、云计算、注意力和货币的关系。建立“智能燃料”的成本与收益框架。</p>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>人机管理学</h3>
+            <p>人和 AI 组成团队后，如何分工、协作、审查、复盘，以及如何处理上下文断裂。</p>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>工具与场景</h3>
+            <p>研究 ChatGPT、Codex、Claude Code、Cursor、豆包等工具在编码、方案、运营、财务中的真实用法。</p>
+          </article>
+          <article class="card">
+            <span class="num">04</span>
+            <h3>AI 公司操作系统</h3>
+            <p>把工具、流程、成本、质量控制和组织学习接入生产系统，形成可持续的人机协作闭环。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="model">
+        <div class="section-head">
+          <h2>核心可视化模型</h2>
+          <p>这两个图会贯穿全书：一个解释 Token 如何进入生产，一个解释企业如何从“随手用 AI”走向“公司级 AI 操作系统”。</p>
+        </div>
+        <div class="diagram">
+          <div class="flow" aria-label="Token 生产流">
+            <h3>Token 生产流</h3>
+            <div class="flow-row">
+              <div class="node">目标 <small>业务问题、项目成果、约束条件</small></div>
+              <div class="arrow" aria-hidden="true"></div>
+              <div class="node">上下文 <small>资料、历史决策、用户反馈</small></div>
+            </div>
+            <div class="flow-row">
+              <div class="node">Token <small>模型调用、推理、生成</small></div>
+              <div class="arrow" aria-hidden="true"></div>
+              <div class="node">产出 <small>代码、方案、分析、内容</small></div>
+            </div>
+            <div class="flow-row">
+              <div class="node">人类审查 <small>判断、取舍、质量控制</small></div>
+              <div class="arrow" aria-hidden="true"></div>
+              <div class="node">组织学习 <small>沉淀流程、模板、知识库</small></div>
+            </div>
+          </div>
+          <div class="matrix" aria-label="AI 生产系统成熟度矩阵">
+            <div class="quad">
+              <strong>低目标清晰度 × 低上下文管理</strong>
+              <p>随手问 AI，结果看运气。Token 被消耗，但组织没有沉淀。</p>
+            </div>
+            <div class="quad">
+              <strong>低目标清晰度 × 高上下文管理</strong>
+              <p>资料很多，但问题不清楚。AI 产出丰富，决策仍然摇摆。</p>
+            </div>
+            <div class="quad">
+              <strong>高目标清晰度 × 低上下文管理</strong>
+              <p>目标明确，但上下文断裂。多 AI 协作时返工成本上升。</p>
+            </div>
+            <div class="quad">
+              <strong>高目标清晰度 × 高上下文管理</strong>
+              <p>任务、资料、反馈和审查闭环。AI 从工具进入生产系统。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="calculator">
+        <div class="section-head">
+          <h2>Token 成本估算器</h2>
+          <p>这是书里最早需要产品化的实操工具：让管理者先看到 AI 成本不只来自 API 账单，也来自上下文维护和人类审查。</p>
+        </div>
+        <div class="calculator">
+          <div class="controls">
+            <div class="control">
+              <label for="tasks">每日 AI 任务数 <output id="tasksOut">40</output></label>
+              <input id="tasks" type="range" min="5" max="300" step="5" value="40">
+            </div>
+            <div class="control">
+              <label for="inputTokens">单任务输入 Token <output id="inputTokensOut">8000</output></label>
+              <input id="inputTokens" type="range" min="1000" max="80000" step="1000" value="8000">
+            </div>
+            <div class="control">
+              <label for="outputTokens">单任务输出 Token <output id="outputTokensOut">2000</output></label>
+              <input id="outputTokens" type="range" min="500" max="40000" step="500" value="2000">
+            </div>
+            <div class="control">
+              <label for="reviewMinutes">单任务审查分钟 <output id="reviewMinutesOut">8</output></label>
+              <input id="reviewMinutes" type="range" min="1" max="60" step="1" value="8">
+            </div>
+            <div class="control">
+              <label for="hourRate">人类审查时薪 RMB <output id="hourRateOut">180</output></label>
+              <input id="hourRate" type="range" min="50" max="1000" step="10" value="180">
+            </div>
+          </div>
+          <div class="result-panel">
+            <h3>月度估算</h3>
+            <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">默认按 22 个工作日、输入 $3 / 百万 Token、输出 $15 / 百万 Token、汇率 7.2 估算。实际价格需要按具体模型更新。</p>
+            <div class="result-grid">
+              <div class="result"><span>AI Token 成本</span><strong id="apiCost">-</strong></div>
+              <div class="result"><span>人类审查成本</span><strong id="reviewCost">-</strong></div>
+              <div class="result"><span>月输入 Token</span><strong id="monthlyInput">-</strong></div>
+              <div class="result"><span>月输出 Token</span><strong id="monthlyOutput">-</strong></div>
+            </div>
+            <p id="costInsight" style="font-weight: 700;"></p>
+            <div class="bar" aria-label="成本构成">
+              <span id="apiBar"></span>
+              <span id="reviewBar"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="database">
+        <div class="section-head">
+          <h2>调研数据库</h2>
+          <p>后续所有公开平台、工具和案例都要进入数据库，再从数据库回流到章节。这样书不会散成观点合集。</p>
+        </div>
+        <div class="grid-3" style="margin-bottom: 14px;">
+          <article class="card">
+            <span class="num">书</span>
+            <h3>参考书库 v0.1</h3>
+            <p>已先列出 12 本管理学、组织经济学、软件工程和 AI 协作方向的理论地基。</p>
+          </article>
+          <article class="card">
+            <span class="num">器</span>
+            <h3>AI 工具库 v0.1</h3>
+            <p>已先列出 20 款工具，覆盖编程代理、通用助手、AI 搜索、知识库和内容生产。</p>
+          </article>
+          <article class="card">
+            <span class="num">案</span>
+            <h3>案例库模板 v0.1</h3>
+            <p>已建立单案例字段、案例类型和 15 个访谈问题。下一步需要你提供 3-5 个真实案例。</p>
+          </article>
+          <article class="card">
+            <span class="num">忆</span>
+            <h3>上下文管理模板</h3>
+            <p>已建立项目记忆卡、上下文主表、决策日志、权限和过期处理规则。</p>
+          </article>
+          <article class="card">
+            <span class="num">协</span>
+            <h3>多 AI 协作模板</h3>
+            <p>已建立串行、并行、主控-专家、执行-审稿、辩论-裁决等协作架构。</p>
+          </article>
+          <article class="card">
+            <span class="num">系</span>
+            <h3>AI 生产系统模板</h3>
+            <p>已建立七张表、0-5 级成熟度模型、治理落地清单和网页工具化方向。</p>
+          </article>
+          <article class="card">
+            <span class="num">队</span>
+            <h3>人机团队模板</h3>
+            <p>已建立人类角色、AI 角色、人机分工边界、协作协议和管理指标。</p>
+          </article>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>数据库</th>
+                <th>收集对象</th>
+                <th>字段</th>
+                <th>首版目标</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>参考书库</td>
+                <td>管理学、经济学、组织行为、技术史、AI 实践经典</td>
+                <td>核心观点、适用章节、可批判点、引用边界</td>
+                <td>10 本</td>
+              </tr>
+              <tr>
+                <td>工具库</td>
+                <td>ChatGPT、Codex、Claude Code、Cursor、豆包、Kimi、Perplexity 等</td>
+                <td>定位、价格、上下文能力、场景、痛点、替代关系</td>
+                <td>20 款</td>
+              </tr>
+              <tr>
+                <td>案例库</td>
+                <td>企业、创业者、产品经理、开发者、内容团队的真实用法</td>
+                <td>任务、工具链、Token 消耗、失败点、可复用经验</td>
+                <td>50 个</td>
+              </tr>
+              <tr>
+                <td>痛点库</td>
+                <td>小红书、微博、抖音、微信、YouTube、X、Reddit 等公开表达</td>
+                <td>原话摘要、平台、场景、情绪、归因、章节映射</td>
+                <td>100 条</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="roadmap">
+        <div class="section-head">
+          <h2>一年路线图</h2>
+          <p>先有后优：第一个月拿到可发布雏形，第三个月形成网页 MVP，年底沉淀为微信读书或正式电子书版本。</p>
+        </div>
+        <div class="timeline">
+          <div class="phase">
+            <time>第 1 周</time>
+            <div>
+              <h3>定位与 Demo</h3>
+              <p>定书名候选、目录、核心概念地图、最小网页原型、成本估算器。</p>
+            </div>
+            <span class="status">进行中</span>
+          </div>
+          <div class="phase">
+            <time>第 2-4 周</time>
+            <div>
+              <h3>事实地基</h3>
+              <p>建立参考书库、工具库、案例库、痛点库；完成首批公开调研。</p>
+            </div>
+            <span class="status">待启动</span>
+          </div>
+          <div class="phase">
+            <time>第 2-3 月</time>
+            <div>
+              <h3>五篇核心文章</h3>
+              <p>五篇骨架文章已升级为发布版 v0.2，并补出首批核心可视化图表。</p>
+            </div>
+            <span class="status">已完成发布版</span>
+          </div>
+          <div class="phase">
+            <time>第 4-8 月</time>
+            <div>
+              <h3>案例与方法论扩展</h3>
+              <p>补充真实场景、访谈、工具对比，完善成本表、协作流程和成熟度模型。</p>
+            </div>
+            <span class="status">待启动</span>
+          </div>
+          <div class="phase">
+            <time>第 9-12 月</time>
+            <div>
+              <h3>电子书成稿</h3>
+              <p>统一叙事、删重、补图、校对、排版，形成微信读书或出版提案版本。</p>
+            </div>
+            <span class="status">待启动</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="decisions">
+        <div class="section-head">
+          <h2>后续需要确认的判断</h2>
+          <p>这部分保留为内部决策清单：公开站可以先展示方法论，后续再决定立场强度、案例边界和商业延展。</p>
+        </div>
+        <div class="grid-2 decision-list">
+          <div class="decision">
+            <b>1</b>
+            <div><h3>观点强度</h3><p>哪些话可以锋利，哪些话要保守；是否直接批评“无限自动化”和“工具崇拜”。</p></div>
+          </div>
+          <div class="decision">
+            <b>2</b>
+            <div><h3>案例边界</h3><p>哪些个人实践能公开，哪些只能匿名化，哪些企业案例不能写。</p></div>
+          </div>
+          <div class="decision">
+            <b>3</b>
+            <div><h3>商业方向</h3><p>只是公开写作，还是未来延展成课程、咨询、企业 AI 改造方法论。</p></div>
+          </div>
+          <div class="decision">
+            <b>4</b>
+            <div><h3>发布节奏</h3><p>网页持续更新的频率，以及何时冻结一个版本去做电子书。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Preview v0.2.10 · 先部署到 GitHub Pages，后续再绑定 yanni1006.xyz。网页完成后整理电子书。
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const inputs = {
+      tasks: document.querySelector("#tasks"),
+      inputTokens: document.querySelector("#inputTokens"),
+      outputTokens: document.querySelector("#outputTokens"),
+      reviewMinutes: document.querySelector("#reviewMinutes"),
+      hourRate: document.querySelector("#hourRate")
+    };
+
+    const outputs = {
+      tasks: document.querySelector("#tasksOut"),
+      inputTokens: document.querySelector("#inputTokensOut"),
+      outputTokens: document.querySelector("#outputTokensOut"),
+      reviewMinutes: document.querySelector("#reviewMinutesOut"),
+      hourRate: document.querySelector("#hourRateOut"),
+      apiCost: document.querySelector("#apiCost"),
+      reviewCost: document.querySelector("#reviewCost"),
+      monthlyInput: document.querySelector("#monthlyInput"),
+      monthlyOutput: document.querySelector("#monthlyOutput"),
+      costInsight: document.querySelector("#costInsight"),
+      apiBar: document.querySelector("#apiBar"),
+      reviewBar: document.querySelector("#reviewBar")
+    };
+
+    const formatNumber = new Intl.NumberFormat("zh-CN");
+    const formatMoney = new Intl.NumberFormat("zh-CN", {
+      style: "currency",
+      currency: "CNY",
+      maximumFractionDigits: 0
+    });
+
+    function updateCalculator() {
+      const workdays = 22;
+      const exchangeRate = 7.2;
+      const inputPrice = 3;
+      const outputPrice = 15;
+
+      const tasks = Number(inputs.tasks.value);
+      const inputTokens = Number(inputs.inputTokens.value);
+      const outputTokens = Number(inputs.outputTokens.value);
+      const reviewMinutes = Number(inputs.reviewMinutes.value);
+      const hourRate = Number(inputs.hourRate.value);
+
+      const monthlyInput = tasks * inputTokens * workdays;
+      const monthlyOutput = tasks * outputTokens * workdays;
+      const apiCost = ((monthlyInput / 1_000_000) * inputPrice + (monthlyOutput / 1_000_000) * outputPrice) * exchangeRate;
+      const reviewCost = tasks * reviewMinutes / 60 * hourRate * workdays;
+      const total = apiCost + reviewCost;
+      const apiRatio = total === 0 ? 0 : Math.max(4, Math.round(apiCost / total * 100));
+      const reviewRatio = Math.max(4, 100 - apiRatio);
+
+      outputs.tasks.value = tasks;
+      outputs.inputTokens.value = formatNumber.format(inputTokens);
+      outputs.outputTokens.value = formatNumber.format(outputTokens);
+      outputs.reviewMinutes.value = reviewMinutes;
+      outputs.hourRate.value = formatNumber.format(hourRate);
+      outputs.apiCost.textContent = formatMoney.format(apiCost);
+      outputs.reviewCost.textContent = formatMoney.format(reviewCost);
+      outputs.monthlyInput.textContent = formatNumber.format(monthlyInput);
+      outputs.monthlyOutput.textContent = formatNumber.format(monthlyOutput);
+      outputs.apiBar.style.width = `${apiRatio}%`;
+      outputs.reviewBar.style.width = `${reviewRatio}%`;
+      outputs.costInsight.textContent = reviewCost > apiCost
+        ? "当前模型里，人类审查与反馈管理是更大的隐性成本。"
+        : "当前模型里，Token 调用成本已经开始成为显性预算项。";
+    }
+
+    Object.values(inputs).forEach((input) => input.addEventListener("input", updateCalculator));
+    updateCalculator();
+  </script>
+</body>
+</html>
